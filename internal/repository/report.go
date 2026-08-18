@@ -21,8 +21,7 @@ func (p *Postgres) ComplianceReport(ctx context.Context, missionID string, now t
 	if err != nil {
 		return domain.ComplianceReport{}, err
 	}
-	scope := domain.ReportScope{MissionID: missionID}
-	expiring, err := p.ExpiringRobotTasksForMission(ctx, scope.ExpirationMissionID(), now.Add(48*time.Hour), 100)
+	expiring, err := p.ExpiringRobotTasksForMission(ctx, missionID, now.Add(48*time.Hour), 100)
 	if err != nil {
 		return domain.ComplianceReport{}, err
 	}

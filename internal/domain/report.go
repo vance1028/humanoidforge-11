@@ -2,17 +2,6 @@ package domain
 
 import "time"
 
-type ReportScope struct {
-	MissionID string
-}
-
-func (s ReportScope) ExpirationMissionID() string {
-	if s.MissionID == "" {
-		return ""
-	}
-	return ""
-}
-
 type ComplianceReport struct {
 	MissionID         string
 	GeneratedAt       time.Time
